@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Al-Qur'an Al-Kareem • نور القلوب</title>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Amiri:ital,wght@0,400;0,700;1,400&family=Scheherazade+New:wght@400;700&family=Inter:wght@300;400;500;600;700&family=Aref+Ruqaa:wght@400;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"/>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --bg-primary: #0a0e1a;
+      --bg-secondary: #000814;
+      --text-primary: #e2e8f0;
+      --text-secondary: #cbd5e1;
+      --gold-1: #f0d399;
+      --gold-2: #e8c88a;
+      --gold-3: #d4af37;
+      --gold-glow: rgba(240,211,153,0.4);
+      --accent-border: rgba(240,211,153,0.25);
+    }
+    [data-theme="light"] {
+      --bg-primary: #fdfaf5;
+      --bg-secondary: #f5f0e6;
+      --text-primary: #2d1f0e;
+      --text-secondary: #4a3c28;
+      --gold-1: #b8860b;
+      --gold-2: #d4af37;
+      --gold-3: #c19a6b;
+      --gold-glow: rgba(180,134,11,0.25);
+      --accent-border: rgba(212,175,55,0.4);
+    }
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background: linear-gradient(135deg, var(--bg-primary) 0%, var(--bg-secondary) 100%);
+      color: var(--text-primary);
+      min-height: 100vh;
+      overflow-x: hidden;
+      transition: background 0.5s ease, color 0.5s ease;
+    }
+    .arabic {
+      font-family: 'Amiri Quran', 'Scheherazade New', serif;
+      font-size: clamp(1.8rem, 5.5vw, 2.8rem);
+      line-height: 1.55;
+      direction: rtl;
+      text-align: right;
+      letter-spacing: 0.4px;
+    }
+    .title-arabic {
+      font-family: 'Aref Ruqaa', serif;
+      font-size: clamp(3.5rem, 12vw, 6.5rem);
+      line-height: 1;
+      color: var(--gold-1);
+      text-shadow: 0 4px 20px var(--gold-glow);
+      letter-spacing: 1.5px;
+    }
+    .verse-number {
+      font-size: clamp(1rem, 3.5vw, 1.3rem);
+      width: clamp(2.2rem, 6vw, 2.5rem);
+      height: clamp(2.2rem, 6vw, 2.5rem);
+      background: rgba(240,211,153,0.12);
+      border: 1px solid var(--gold-2);
+      border-radius: 9999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-left: 0.75rem;
+      flex-shrink: 0;
+    }
+    .surah-hero {
+      background: linear-gradient(to bottom, rgba(10,14,26,0.8), rgba(0,8,20,0.98)),
+                  url('https://source.unsplash.com/random/1920x1080/?stars,mosque,night,calligraphy,gold') center/cover no-repeat fixed;
+    }
+    [data-theme="light"] .surah-hero {
+      background: linear-gradient(to bottom, rgba(253,250,245,0.9), rgba(245,240,230,0.95)),
+                  url('https://source.unsplash.com/random/1920x1080/?mosque,sunset,calligraphy,light') center/cover no-repeat fixed;
+    }
+    .ornament {
+      background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 80"><path fill="none" stroke="%23f0d399" stroke-width="2" opacity="0.45" d="M0 40 Q150 5 300 40 T600 40 T900 40 T1200 40"/></svg>') repeat-x;
+      height: 3px;
+      opacity: 0.6;
+      margin: clamp(2rem, 5vw, 3.5rem) 0;
+    }
+    .card-hover {
+      transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .card-hover:hover {
+      transform: translateY(-12px) scale(1.04);
+      box-shadow: 0 30px 60px -15px rgba(240,211,153,0.2);
+      border-color: var(--gold-1);
+    }
+    .modal-enter {
+      animation: fadeInGlow 0.7s ease-out forwards;
+    }
+    @keyframes fadeInGlow {
+      from { opacity: 0; transform: scale(0.96) translateY(40px); }
+      to   { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .ayah-block {
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+    @media (min-width: 768px) {
+      .ayah-block {
+        flex-direction: row;
+        gap: 2rem;
+      }
+    }
+    .bookmark-btn.bookmarked {
+      color: var(--gold-1) !important;
+      transform: scale(1.3) rotate(15deg);
+    }
+    .theme-toggle {
+      min-width: 120px;
+    }
+  </style>
+</head>
+<body data-theme="dark" class="antialiased">
+
+  <!-- Navbar -->
+  <nav class="fixed top-0 left-0 right-0 bg-[color:var(--bg-secondary)]/95 backdrop-blur-xl border-b border-[color:var(--accent-border)] z-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 sm:py-5 flex flex-wrap items-center justify-between gap-4">
+      <div class="flex items-center gap-3 sm:gap-5">
+        <span class="text-3xl sm:text-4xl text-[color:var(--gold-1)]">﷽</span>
+        <div class="min-w-0">
+          <h1 class="text-xl sm:text-2xl md:text-3xl font-semibold tracking-tight text-[color:var(--gold-1)] truncate">Al-Qur'an Al-Kareem</h1>
+          <p class="text-xs sm:text-sm text-[color:var(--gold-2)]/90">نور القلوب • Light of the Hearts</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-3 sm:gap-6 w-full sm:w-auto justify-end sm:justify-normal">
+        <button id="themeToggle" class="theme-toggle px-4 sm:px-6 py-2.5 rounded-full text-base sm:text-lg font-medium flex items-center gap-2 shadow-md transition">
+          <span id="themeIcon">☀️</span> <span id="themeText">Light</span>
+        </button>
+        <input id="searchInput" type="text" placeholder="Search Surah…" 
+               class="flex-1 max-w-full sm:max-w-72 md:max-w-80 bg-[color:var(--bg-primary)]/60 border border-[color:var(--accent-border)] focus:border-[color:var(--gold-1)] rounded-full px-5 py-2.5 text-sm sm:text-base outline-none transition"/>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="surah-hero min-h-screen flex items-center justify-center text-center px-4 sm:px-6 pt-28 sm:pt-32 pb-12 sm:pb-16">
+    <div class="max-w-5xl w-full">
+      <h2 class="title-arabic mb-6 sm:mb-10">القرآن الكريم</h2>
+      <p class="text-3xl sm:text-4xl md:text-5xl text-[color:var(--gold-2)] font-light mb-6 sm:mb-12">The Eternal Mercy</p>
+      <p class="text-lg sm:text-xl md:text-2xl max-w-3xl mx-auto text-[color:var(--text-secondary)] leading-relaxed mb-8 sm:mb-12 px-2">
+        Guidance, healing, and light for every seeking heart...
+      </p>
+      <button onclick="document.getElementById('surah-list').scrollIntoView({behavior:'smooth'})"
+              class="bg-gradient-to-r from-[color:var(--gold-3)] to-[color:var(--gold-1)] hover:brightness-110 text-[color:var(--bg-primary)] text-lg sm:text-xl md:text-2xl font-medium px-10 sm:px-14 md:px-16 py-4 sm:py-6 rounded-full inline-flex items-center gap-4 shadow-2xl transition-all duration-500 min-w-[220px]">
+        <i class="fas fa-book-quran"></i> Immerse in the Words
+      </button>
+    </div>
+  </section>
+
+  <!-- Surah List -->
+  <section id="surah-list" class="max-w-7xl mx-auto px-4 sm:px-6 py-16 sm:py-24 lg:py-32">
+    <h3 class="text-4xl sm:text-5xl md:text-6xl font-light text-center mb-6 text-[color:var(--gold-1)]">114 Chapters of Divine Light</h3>
+    <p class="text-center text-[color:var(--gold-2)]/80 mb-8 sm:mb-12 text-lg sm:text-xl">Select and let your soul be enveloped</p>
+
+    <div id="bookmarkedSection" class="hidden bg-[color:var(--bg-primary)]/40 border border-[color:var(--accent-border)] rounded-2xl sm:rounded-3xl p-6 sm:p-8 mb-8 sm:mb-12">
+      <h4 class="text-2xl sm:text-3xl text-[color:var(--gold-1)] mb-6 flex items-center gap-3">
+        <i class="fas fa-bookmark text-[color:var(--gold-3)] text-2xl sm:text-3xl"></i> Treasured Surahs
+      </h4>
+      <div id="bookmarkedGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 sm:gap-8"></div>
+    </div>
+
+    <div id="grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 sm:gap-8 lg:gap-10"></div>
+  </section>
+
+  <!-- Surah View -->
+  <div id="surahView" class="hidden fixed inset-0 bg-[color:var(--bg-secondary)]/95 backdrop-blur-md z-50 overflow-y-auto">
+    <div class="min-h-screen flex items-start justify-center px-4 sm:px-6 py-16 sm:py-20 md:py-28 lg:py-32">
+      <div class="w-full max-w-5xl">
+        <button onclick="closeSurah()" class="fixed top-4 right-4 sm:top-6 sm:right-6 md:top-8 md:right-8 text-5xl sm:text-6xl text-[color:var(--gold-3)]/70 hover:text-[color:var(--gold-1)] transition z-50">&times;</button>
+
+        <div id="surahContent" class="modal-enter bg-gradient-to-b from-[color:var(--bg-primary)]/70 to-[color:var(--bg-secondary)]/90 border border-[color:var(--accent-border)] rounded-2xl sm:rounded-3xl p-6 sm:p-8 md:p-12 lg:p-16 shadow-2xl">
+          <div class="text-center mb-10 sm:mb-12 md:mb-16 lg:mb-20">
+            <p id="surahNumber" class="text-[color:var(--gold-2)] text-lg sm:text-xl md:text-2xl mb-2 sm:mb-4 tracking-widest"></p>
+            <h2 id="surahNameArabic" class="arabic text-5xl sm:text-6xl md:text-7xl mb-4 sm:mb-6 text-[color:var(--gold-1)]"></h2>
+            <h3 id="surahNameEnglish" class="text-xl sm:text-2xl md:text-3xl lg:text-4xl text-[color:var(--gold-2)] mt-2 sm:mt-4"></h3>
+            <div class="ornament"></div>
+          </div>
+
+          <div id="ayahs" class="space-y-12 sm:space-y-16 md:space-y-20 text-base sm:text-lg md:text-xl leading-loose"></div>
+
+          <div class="text-center mt-12 sm:mt-16 md:mt-20 lg:mt-24 text-[color:var(--gold-3)]/70 text-sm sm:text-base">
+            <p>﷽  صَدَقَ اللّٰهُ الْعَظِيْمُ  ﷽</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="bg-[color:var(--bg-secondary)] border-t border-[color:var(--accent-border)] py-10 sm:py-12 md:py-16 text-center text-[color:var(--gold-3)]/70 text-sm sm:text-base">
+    <p>Crafted in reverence • Sadaqah Jariyah</p>
+    <p class="mt-2">May Allah illuminate our hearts with His Words • Āmīn</p>
+  </footer>
+
+  <script>
+    // The JavaScript remains the same as in your original code
+    // (theme toggle, bookmarks, API loading, card creation, openSurah, etc.)
+    // No JS changes were needed for responsiveness — Tailwind classes handle it.
+
+    let surahs = [];
+    let currentSurah = null;
+    let bookmarks = JSON.parse(localStorage.getItem('quranBookmarks')) || [];
+
+    const themeToggle = document.getElementById('themeToggle');
+    const themeText = document.getElementById('themeText');
+    const themeIcon = document.getElementById('themeIcon');
+
+    function setTheme(theme) {
+      document.body.setAttribute('data-theme', theme);
+      localStorage.setItem('quranTheme', theme);
+      if (theme === 'light') {
+        themeText.textContent = 'Dark';
+        themeIcon.textContent = '🌙';
+      } else {
+        themeText.textContent = 'Light';
+        themeIcon.textContent = '☀️';
+      }
+    }
+
+    themeToggle.addEventListener('click', () => {
+      const current = document.body.getAttribute('data-theme');
+      setTheme(current === 'dark' ? 'light' : 'dark');
+    });
+
+    const savedTheme = localStorage.getItem('quranTheme') || 'dark';
+    setTheme(savedTheme);
+
+    async function loadSurahs() {
+      try {
+        const res = await fetch("https://api.alquran.cloud/v1/surah");
+        const data = await res.json();
+        surahs = data.data;
+        renderAllSurahs();
+        renderBookmarkedSurahs();
+      } catch (err) {
+        document.getElementById("grid").innerHTML = '<p class="col-span-full text-center text-[color:var(--gold-1)] text-xl sm:text-2xl py-16 sm:py-20">Unable to load. Check connection.</p>';
+      }
+    }
+
+    function saveBookmarks() { localStorage.setItem('quranBookmarks', JSON.stringify(bookmarks)); }
+
+    function isBookmarked(num) { return bookmarks.includes(num); }
+
+    function toggleBookmark(num, e) {
+      e.stopPropagation();
+      const idx = bookmarks.indexOf(num);
+      if (idx === -1) bookmarks.push(num);
+      else bookmarks.splice(idx, 1);
+      saveBookmarks();
+      renderAllSurahs();
+      renderBookmarkedSurahs();
+    }
+
+    function renderBookmarkedSurahs() {
+      const sec = document.getElementById("bookmarkedSection");
+      const g = document.getElementById("bookmarkedGrid");
+      g.innerHTML = "";
+      if (bookmarks.length === 0) { sec.classList.add("hidden"); return; }
+      sec.classList.remove("hidden");
+      surahs.filter(s => bookmarks.includes(s.number)).forEach(s => g.appendChild(createCard(s, true)));
+    }
+
+    function renderAllSurahs() {
+      const g = document.getElementById("grid");
+      g.innerHTML = "";
+      surahs.forEach(s => g.appendChild(createCard(s, false)));
+    }
+
+    function createCard(s, inBm = false) {
+      const c = document.createElement("div");
+      const bm = isBookmarked(s.number);
+      c.className = `card-hover bg-[color:var(--bg-primary)]/50 border border-[color:var(--accent-border)] rounded-2xl sm:rounded-3xl p-6 sm:p-8 lg:p-9 cursor-pointer text-center transition relative ${bm && !inBm ? 'border-[color:var(--gold-1)] bg-[color:var(--gold-3)]/5' : ''}`;
+      c.innerHTML = `
+        <button class="bookmark-btn absolute top-4 right-4 sm:top-6 sm:right-6 text-2xl sm:text-3xl text-[color:var(--gold-3)] hover:text-[color:var(--gold-1)] ${bm ? 'bookmarked' : ''}"
+                onclick="toggleBookmark(${s.number}, event)"><i class="fas fa-bookmark"></i></button>
+        <div class="text-4xl sm:text-5xl text-[color:var(--gold-2)]/80 mb-4 sm:mb-5 font-bold">${s.number.toString().padStart(3,'0')}</div>
+        <div class="arabic text-4xl sm:text-5xl mb-3 sm:mb-4 text-[color:var(--gold-1)]">${s.name}</div>
+        <div class="text-[color:var(--gold-2)] text-lg sm:text-xl mb-2 sm:mb-3">${s.englishName}</div>
+        <div class="text-[color:var(--gold-3)]/70 text-xs sm:text-sm uppercase tracking-wider mt-4">${s.numberOfAyahs} Ayahs • ${s.revelationType}</div>
+      `;
+      c.onclick = e => { if (e.target.tagName !== 'BUTTON' && e.target.tagName !== 'I') openSurah(s.number); };
+      return c;
+    }
+
+    document.getElementById("searchInput").addEventListener("input", e => {
+      const t = e.target.value.toLowerCase().trim();
+      const g = document.getElementById("grid");
+      g.innerHTML = "";
+      if (!t) return renderAllSurahs();
+      surahs.filter(s => s.name.toLowerCase().includes(t) || s.englishName.toLowerCase().includes(t) || s.number.toString().includes(t))
+            .forEach(s => g.appendChild(createCard(s, false)));
+    });
+
+    async function openSurah(n) {
+      currentSurah = surahs.find(s => s.number === n);
+      if (!currentSurah) return;
+
+      document.getElementById("surahNumber").textContent = `Surah ${currentSurah.number}`;
+      document.getElementById("surahNameArabic").textContent = currentSurah.name;
+      document.getElementById("surahNameEnglish").textContent = currentSurah.englishName;
+
+      const ay = document.getElementById("ayahs");
+      ay.innerHTML = '<p class="text-center text-[color:var(--gold-1)] py-16 sm:py-24 text-lg sm:text-2xl">Loading the Noble Words...</p>';
+
+      document.getElementById("surahView").classList.remove("hidden");
+      window.scrollTo({top:0, behavior:"instant"});
+
+      try {
+        const ar = await (await fetch(`https://api.alquran.cloud/v1/surah/${n}/quran-uthmani`)).json();
+        const en = await (await fetch(`https://api.alquran.cloud/v1/surah/${n}/en.sahih`)).json();
+
+        ay.innerHTML = "";
+
+        if (n !== 9) {
+          const b = document.createElement("div");
+          b.className = "text-center mb-16 sm:mb-24 title-arabic text-5xl sm:text-6xl text-[color:var(--gold-1)] opacity-90";
+          b.textContent = "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ";
+          ay.appendChild(b);
+          const div = document.createElement("div");
+          div.className = "ornament";
+          ay.appendChild(div);
+        }
+
+        ar.data.ayahs.forEach((a, i) => {
+          const blk = document.createElement("div");
+          blk.className = "ayah-block flex flex-col md:flex-row gap-8 md:gap-12 lg:gap-16 items-start";
+          blk.innerHTML = `
+            <div class="verse-number mx-auto md:mx-0">${a.numberInSurah}</div>
+            <div class="flex-1 space-y-8 sm:space-y-10">
+              <p class="arabic leading-relaxed text-[color:var(--gold-2)]">${a.text}</p>
+              <p class="leading-relaxed text-[color:var(--text-secondary)]">${en.data.ayahs[i].text}</p>
+            </div>
+          `;
+          ay.appendChild(blk);
+        });
+      } catch {
+        ay.innerHTML = '<p class="text-center text-rose-400 py-16 sm:py-24 text-lg sm:text-2xl">Error loading Surah. Please try again.</p>';
+      }
+    }
+
+    function closeSurah() { document.getElementById("surahView").classList.add("hidden"); }
+
+    document.addEventListener("keydown", e => { if (e.key === "Escape") closeSurah(); });
+
+    window.onload = loadSurahs;
+  </script>
+</body>
+</html>
